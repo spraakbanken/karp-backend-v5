@@ -2,8 +2,6 @@
 """
 
 
-from distutils.util import strtobool
-
 import json
 import logging
 import os
@@ -51,7 +49,7 @@ class Config:
     ELASTICSEARCH_URL = os.environ.get(
         "KARP5_ELASTICSEARCH_URL", "http://localhost:9200"
     ).split(",")
-    OVERRIDE_ELASTICSEARCH_URL = strtobool(
+    OVERRIDE_ELASTICSEARCH_URL = bool(
         os.environ.get("KARP5_ELASTICSEARCH_URL_OVERRIDE", "false")
     )
     TESTING = False

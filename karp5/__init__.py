@@ -1,6 +1,5 @@
 __version__ = "5.27.5"
 
-import pkg_resources
 import logging
 import logging.handlers
 import os
@@ -32,7 +31,6 @@ class RequestFormatter(logging.Formatter):
 def create_app(config_class=Config):
     app = Flask(__name, instance_path=get_instance_path())
     app.config.from_object(config_class)
-
     conf_mgr.app_config = config_class
 
     conf_mgr.update_version(__version__)
@@ -121,12 +119,9 @@ def get_name():
     return __name
 
 
-def get_pkg_resource(filename):
-    assert pkg_resources.resource_exists(__name__, filename)
-    result = pkg_resources.resource_string(__name__, filename)
-    if isinstance(result, six.binary_type):
-        result = result.decode("utf-8")
-    return result
+def get_pkg_resource(filename: str) -> str:
+    resource = files(__name__).joinpath(filename)
+    return resource.read_bytes().decode("utf-8")
 
 
 def configure_extensions(app: Flask) -> None:
