@@ -11,7 +11,6 @@ from .instance_info import get_instance_path
 from flask import Flask, request
 
 from karp5.config import Config, conf_mgr
-from karp5.server.extensions import matomo
 
 
 __name = "karp5"
@@ -48,8 +47,6 @@ def create_app(config_class=Config):
     from karp5.server.helper import flaskhelper
 
     flaskhelper.init_errorhandler(app)
-
-    configure_extensions(app)
 
     from karp5 import backend
 
@@ -124,6 +121,3 @@ def get_pkg_resource(filename: str) -> str:
     return resource.read_bytes().decode("utf-8")
 
 
-def configure_extensions(app: Flask) -> None:
-    if matomo.matomo_url != "NOT_USED":
-        matomo.init_app(app)
